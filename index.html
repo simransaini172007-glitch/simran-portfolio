@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simran – Web Developer</title>
+<meta name="description" content="Simran is a web developer who builds fast, clean websites for small businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14121c; --surface:#1d1a29; --line:#2e2a40; --text:#ece9f4; --muted:#a49fb8; --accent:#e9a6c4; --accent-ink:#2a1020;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{color-scheme:dark;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:700 20px var(--head);text-decoration:none}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.hero{padding:70px 0 80px}
+.hero h1{font:700 clamp(38px,8vw,72px)/1.05 var(--head);letter-spacing:-.02em;margin:0 0 22px;max-width:14em}
+.hero p{max-width:34em;color:var(--muted);font-size:19px;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{border-color:var(--accent)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(28px,5vw,38px)/1.15 var(--head);margin:0 0 28px;letter-spacing:-.01em}
+.about{display:grid;gap:18px;max-width:40em}
+.about p{margin:0;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px 36px}
+.skills h3{font:600 17px var(--head);margin:0 0 10px}
+.skills ul{list-style:none;margin:0;padding:0;color:var(--muted)}
+.skills li{padding:3px 0}
+.projects{display:grid;gap:28px}
+.project{display:grid;grid-template-columns:1fr;gap:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+@media(min-width:760px){.project{grid-template-columns:1.1fr 1fr;align-items:center;padding:26px}}
+.project h3{font:700 24px var(--head);margin:0 0 10px}
+.project p{margin:0 0 14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{font-size:13.5px;padding:4px 11px;border:1px solid var(--line);border-radius:99px;color:var(--text)}
+.shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/11}
+.bar{height:22px;background:#0e0c15;display:flex;gap:5px;align-items:center;padding:0 10px}
+.bar i{width:7px;height:7px;border-radius:50%;background:#3b3650}
+.scr{height:calc(100% - 22px);padding:16px;display:flex;flex-direction:column;gap:10px}
+.scr b{display:block;border-radius:4px}
+.eco{background:#e7efe2}
+.eco .n{height:9px;width:100%;background:#2f5d3a;opacity:.85}
+.eco .h{height:26px;width:70%;background:#2f5d3a}
+.eco .t{height:8px;width:55%;background:#7ea184}
+.eco .row{display:flex;gap:8px;margin-top:auto}
+.eco .row b{flex:1;height:44px;background:#c6d9c0}
+.suit{background:#17161a}
+.suit .n{height:9px;width:100%;background:#3a372f}
+.suit .h{height:26px;width:60%;background:#d8c79a}
+.suit .t{height:8px;width:45%;background:#6b655a}
+.suit .row{display:flex;gap:8px;margin-top:auto}
+.suit .row b{flex:1;height:44px;background:#2a2824}
+.scr svg{flex:1;min-height:0;width:100%;margin-top:auto}
+.contact p{max-width:34em;color:var(--muted);margin:0 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:30px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.hero h1,.hero p,.hero .btns{animation:rise .7s ease both}
+.hero p{animation-delay:.12s}.hero .btns{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">Simran</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>I build websites that help small businesses get customers.</h1>
+      <p>Hi, I’m Simran, a web developer. I design and code fast, mobile-friendly websites, from a simple business page to a full online shop.</p>
+      <div class="btns">
+        <a class="btn primary" href="#contact">Work with me</a>
+        <a class="btn" href="#work">See my projects</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About me</h2>
+      <div class="about">
+        <p>I’m a web developer who turns a business idea into a working website. I handle the design, the code and the launch, so you deal with one person from start to finish.</p>
+        <p>I care about pages that load quickly, look right on every phone, and make it easy for visitors to call, message or buy.</p>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <div class="projects">
+        <article class="project">
+          <div>
+            <h3>Recycled plastic bag company</h3>
+            <p>A website for a company that makes bags from recycled plastic. It explains the products and the recycling process, and gives buyers a clear way to send an enquiry.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li></ul>
+          </div>
+          <div class="shot" role="img" aria-label="Preview of the recycled bag company website">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="scr eco"><b class="n"></b><b class="h"></b><b class="t"></b><svg viewBox="0 0 270 90" aria-hidden="true"><defs><symbol id="bag" viewBox="0 0 80 90"><path d="M12 32h56l6 54H6z" fill="currentColor"/><path d="M28 32v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="40" cy="58" r="11" fill="none" stroke="#e7efe2" stroke-width="3" stroke-dasharray="52 12"/></symbol></defs><use href="#bag" x="0" width="80" height="90" style="color:#2f5d3a"/><use href="#bag" x="95" width="80" height="90" style="color:#5f8f69"/><use href="#bag" x="190" width="80" height="90" style="color:#8fb597"/></svg></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3>Men’s suit shop</h3>
+            <p>An online showcase for a suit shop, with a clean catalogue, product details and shop contact info so customers can find the store and ask about sizes.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li></ul>
+          </div>
+          <div class="shot" role="img" aria-label="Preview of the suit shop website">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="scr suit"><b class="n"></b><b class="h"></b><b class="t"></b><svg viewBox="0 0 270 90" aria-hidden="true"><defs><symbol id="suit" viewBox="0 0 80 90"><path d="M22 4l18 20 18-20 20 14-8 68H10L2 18z" fill="currentColor"/><path d="M22 4l18 54L58 4 40 24z" fill="#17161a" opacity=".55"/><circle cx="40" cy="62" r="2.5" fill="#d8c79a"/><circle cx="40" cy="74" r="2.5" fill="#d8c79a"/></symbol></defs><use href="#suit" x="0" width="80" height="90" style="color:#4a4757"/><use href="#suit" x="95" width="80" height="90" style="color:#2f3a52"/><use href="#suit" x="190" width="80" height="90" style="color:#5a5446"/></svg></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Front-end</h3>
+          <ul><li>HTML5 and CSS3</li><li>JavaScript (ES6+)</li><li>React</li><li>Responsive design</li><li>Tailwind CSS and Bootstrap</li></ul>
+        </div>
+        <div>
+          <h3>Back-end</h3>
+          <ul><li>Node.js and Express</li><li>REST APIs</li><li>MongoDB and MySQL</li><li>Contact forms and email</li></ul>
+        </div>
+        <div>
+          <h3>Tools and practice</h3>
+          <ul><li>Git and GitHub</li><li>VS Code, Figma</li><li>SEO basics</li><li>Page speed and accessibility</li><li>Hosting and domains</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let’s build your website</h2>
+      <p>Have a business or an idea that needs a website? Send me a message with what you need and I’ll reply with how I can help.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:simuu12.saini@gmail.com">Email me</a>
+        <a class="btn" href="https://twitter.com/Simransaini_372" target="_blank" rel="noopener">Twitter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Simran. Web developer.</footer>
+</div>
+</body>
+</html>
